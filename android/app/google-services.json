@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "368074467238",
+    "project_id": "online-todo-project",
+    "storage_bucket": "online-todo-project.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:368074467238:android:ed3e0dc9a61aee4ac05167",
+        "android_client_info": {
+          "package_name": "com.evershare.online_todo_app.online_todo_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCbnWZp6lJgZH4kEUdWeKHauZ2VSul4FMs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

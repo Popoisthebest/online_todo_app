@@ -1,0 +1,61 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+
+class AuthService extends ChangeNotifier {
+  // instance of auth
+  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
+
+  // instance of firestore
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
+  // login
+  Future<UserCredential> signWithEmailandPassword(
+      String email, password) async {
+    try {
+      // login
+      UserCredential userCredential =
+          await _firebaseAuth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+
+      return userCredential;
+    }
+    // catch any error
+    on FirebaseAuthException catch (e) {
+      throw Exception(e.code);
+    }
+  }
+
+  // create a new user
+  Future<UserCredential> signUpWithEmailandPassword(
+      String userName, email, password) async {
+    try {
+      UserCredential userCredential =
+          await _firebaseAuth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+
+      // set user name
+      userCredential.user!.updateDisplayName(userName);
+
+      // after creating the user, create a new document for the user in the users collection
+      _firestore.collection('users').doc(userName).set({
+        'user_name': userName,
+        'uid': userCredential.user!.uid,
+        'email': email,
+      });
+
+      return userCredential;
+    } on FirebaseAuthException catch (e) {
+      throw Exception(e.code);
+    }
+  }
+
+  // sign out
+  Future<void> signOut() async {
+    return await FirebaseAuth.instance.signOut();
+  }
+}
